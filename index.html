@@ -1569,12 +1569,15 @@ async function retrancarSenha(senha){
 }
 
 // ---- tela ----
+// Mínimo para senhas NOVAS (criar/trocar/recuperar). Senhas já criadas com 4 ou 5
+// caracteres continuam entrando normalmente: o tamanho só é conferido ao criar.
+const SENHA_MIN = 6;
 function mostrarLock(modo){
   lockModo = modo;
   const criar = ['criar', 'trocar', 'nova'].includes(modo), codigo = modo === 'codigo';
   $('#lockTitulo').textContent = { criar: 'Crie sua senha de acesso', trocar: 'Nova senha de acesso', nova: 'Crie uma senha nova', codigo: 'Recuperar acesso', entrar: 'Digite sua senha' }[modo];
   $('#lockTexto').textContent = criar
-    ? 'Ela protege e criptografa seus orçamentos, clientes e fotos neste aparelho. Use pelo menos 4 caracteres (pode ser só números).'
+    ? 'Ela protege e criptografa seus orçamentos, clientes e fotos neste aparelho. Use pelo menos ' + SENHA_MIN + ' caracteres (pode ser só números).'
     : codigo ? 'Digite o código de recuperação que você guardou quando criou a senha.' : 'Seus orçamentos estão protegidos.';
   $('#lockSenhaLbl').textContent = codigo ? 'Código de recuperação' : 'Senha';
   $('#lockSenha').type = codigo ? 'text' : 'password';
@@ -1615,7 +1618,7 @@ async function lockEnviar(){
   $('#lockBtn').disabled = true;
   try {
     if (['criar', 'trocar', 'nova'].includes(lockModo)){
-      if (val.length < 4){ msg.textContent = 'Use pelo menos 4 caracteres.'; return; }
+      if (val.length < SENHA_MIN){ msg.textContent = 'Use pelo menos ' + SENHA_MIN + ' caracteres.'; return; }
       if (val !== $('#lockConf').value){ msg.textContent = 'As duas senhas não conferem.'; return; }
       if (lockModo === 'criar'){ mostrarCodigo(await criarCofre(val)); return; }
       await retrancarSenha(val);

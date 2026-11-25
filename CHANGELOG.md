@@ -7,6 +7,9 @@ Mudanças relevantes do app de Orçamentos. Formato baseado em [Keep a Changelog
 ### Corrigido
 - Valores digitados como "1.500" (ponto de milhar, sem vírgula) eram lidos como 1,5; agora valem 1.500. Ao sair do campo de valor do serviço/material, o número aparece formatado como o app entendeu.
 
+### Alterado
+- Senha nova (criar, trocar ou recuperar) precisa ter pelo menos 6 caracteres; senhas já criadas com 4 ou 5 continuam valendo.
+
 ### Segurança
 - SheetJS 0.20.3 do CDN oficial no lugar da 0.18.5, afetada por CVE-2023-30533 e CVE-2024-22363; SRI conferido.
 - Manual sem nome nem contato do prestador; capturas refeitas com dados fictícios.
